@@ -1,4 +1,4 @@
-# Urban Company — From Customer Discovery to Product Validation
+# Urban Company - From Customer Discovery to Product Validation
 
 An end-to-end AI Product Management case study connecting Voice-of-Customer discovery, AI-assisted opportunity prioritization, and a personalized 90-day home care planner.
 
