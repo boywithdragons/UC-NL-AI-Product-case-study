@@ -1,0 +1,36 @@
+{
+  "northStar": {
+    "name": "90-Day Repeat Booking Rate (Proposed North Star)",
+    "definition": "Percentage of eligible customers who make another booking within 90 days of a completed service.",
+    "formula": "(Customers with >=1 repeat booking within 90 days / Eligible customers) * 100",
+    "why": "Directly reflects whether the planner helps customers take the next home-care action.",
+    "status": "Proposed"
+  },
+  "supporting": [
+    {
+      "name": "Planner completion rate",
+      "definition": "% of users who submit the form and view a plan",
+      "formula": "Plans generated / Planner page visits",
+      "status": "Awaiting Validation"
+    },
+    {
+      "name": "Recommendation acceptance rate",
+      "definition": "% of generated plans that lead to a booking intent/action (if instrumented)",
+      "formula": "Accepted recommendations / Plans generated",
+      "status": "Proposed"
+    },
+    {
+      "name": "Cross-category adoption",
+      "definition": "% of users booking a different category than last service",
+      "formula": "Cross-category bookings / Repeat bookings",
+      "status": "Proposed"
+    },
+    {
+      "name": "Time to next booking",
+      "definition": "Days from last service to next booking",
+      "formula": "Median days",
+      "status": "Proposed"
+    }
+  ],
+  "disclaimer": "No measured business outcomes are published in the source repositories. The calculator below is an illustrative scenario model, not a report of actual performance."
+}

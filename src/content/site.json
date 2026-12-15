@@ -1,0 +1,22 @@
+{
+  "title": "Urban Company — From Customer Discovery to Product Validation",
+  "subtitle": "An AI-assisted product management case study exploring customer problems, prioritizing opportunities, and developing a personalized home care experience.",
+  "repoUrl": "https://github.com/boywithdragons/UC-NL-AI-Product-case-study",
+  "portfolioUrl": "https://boywithdragons.github.io/Portfolio/",
+  "githubProfile": "https://github.com/boywithdragons",
+  "linkedinUrl": "https://www.linkedin.com/in/boywithdragons/",
+  "resumeUrl": "https://boywithdragons.github.io/Portfolio/resume.pdf",
+  "discoveryUrl": "https://boywithdragons.github.io/UC_NL-VoC-Opportunity-Solution-Tree/",
+  "discoveryRepo": "https://github.com/boywithdragons/UC_NL-VoC-Opportunity-Solution-Tree",
+  "plannerUrl": "https://boywithdragons.github.io/UC_NL-AI-MVP/",
+  "plannerRepo": "https://github.com/boywithdragons/UC_NL-AI-MVP",
+  "author": {
+    "name": "Aditya Kumar",
+    "role": "Aspiring AI Product Manager & GenAI Builder",
+    "location": "Hyderabad, India",
+    "summary": "I design and build AI products grounded in real operational problems, from RAG pipelines and LLM workflows to PRDs and human-in-the-loop systems. AI PM by orientation, engineer by practice.",
+    "experience": "4+ years experience (per portfolio)",
+    "openTo": "Open to AI PM, GenAI PM, Responsible AI, and AI Platform roles"
+  },
+  "linkedinNote": "Verified from portfolio source (lib/config.ts)."
+}

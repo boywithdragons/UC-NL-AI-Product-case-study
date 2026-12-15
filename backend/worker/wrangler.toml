@@ -1,0 +1,16 @@
+name = "uc-case-study-error-reporter"
+main = "src/index.ts"
+compatibility_date = "2026-12-15"
+
+[vars]
+ENVIRONMENT = "production"
+ENABLE_AI_DIAGNOSTICS = "false"
+RATE_LIMIT_REQUESTS = "20"
+RATE_LIMIT_WINDOW_SECONDS = "600"
+MAX_BODY_BYTES = "20000"
+# ALLOWED_ORIGINS = "https://boywithdragons.github.io"
+
+# Secrets (set via wrangler secret put):
+# TELEGRAM_BOT_TOKEN
+# TELEGRAM_CHAT_ID
+# GEMINI_API_KEY (optional)

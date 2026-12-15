@@ -1,0 +1,76 @@
+{
+  "components": [
+    {
+      "id": "sources",
+      "label": "Feedback sources",
+      "tech": "Reddit, YouTube, Google Play, Apple App Store, internal docs",
+      "io": "Input: public reviews/comments",
+      "notes": "Collected via Apify actors (repo scripts).",
+      "status": "implemented"
+    },
+    {
+      "id": "pipeline",
+      "label": "Discovery pipeline",
+      "tech": "Node.js scripts (scripts/run_discovery.mjs)",
+      "io": "Input: raw items; Output: normalized records",
+      "notes": "Orchestrates collectors and summarization.",
+      "status": "implemented"
+    },
+    {
+      "id": "gemini",
+      "label": "Gemini extraction",
+      "tech": "Gemini (scripts/llm/geminiExtractor.mjs)",
+      "io": "Input: feedback text; Output: structured signals",
+      "notes": "Used for unstructured feedback structuring.",
+      "status": "implemented"
+    },
+    {
+      "id": "ost",
+      "label": "OST snapshot / Sheets",
+      "tech": "JSON snapshot + Google Sheets reader",
+      "io": "Output: ost_snapshot.json / sheet data",
+      "notes": "Dashboard can read bundled snapshot and sheet-backed data.",
+      "status": "implemented"
+    },
+    {
+      "id": "dashboard",
+      "label": "Discovery Dashboard",
+      "tech": "React + Vite + TypeScript (GitHub Pages)",
+      "io": "UI for OST, priority matrix, impact model, Q&A",
+      "notes": "Live demo embedded in this case study.",
+      "status": "implemented"
+    },
+    {
+      "id": "planner",
+      "label": "Home Care Planner MVP",
+      "tech": "HTML/CSS/JS (GitHub Pages)",
+      "io": "Input: home/service form; Output: 90-day plan",
+      "notes": "Rule-based recommendations; no AI inference in planner.",
+      "status": "implemented"
+    },
+    {
+      "id": "appsScript",
+      "label": "Apps Script + Google Sheets",
+      "tech": "Google Apps Script endpoint",
+      "io": "Stores planner submissions/feedback",
+      "notes": "Configured via config.js in planner repo.",
+      "status": "implemented"
+    },
+    {
+      "id": "pages",
+      "label": "GitHub Pages",
+      "tech": "Static hosting",
+      "io": "Serves all three sites",
+      "notes": "Independent deployments preserved.",
+      "status": "implemented"
+    },
+    {
+      "id": "reporting",
+      "label": "Error reporting (this site)",
+      "tech": "Cloudflare Worker + Telegram Bot API",
+      "io": "Input: sanitized error report; Output: Telegram alert",
+      "notes": "Backend included; requires secrets to activate.",
+      "status": "implemented (needs config)"
+    }
+  ]
+}

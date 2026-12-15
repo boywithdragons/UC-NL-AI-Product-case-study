@@ -1,0 +1,62 @@
+{
+  "problem": "Urban Company home-care customers face recurring service issues and an unclear next step after a service is completed. Feedback is scattered across public channels, making it hard to see patterns, prioritize opportunities, and translate evidence into a concrete product hypothesis.",
+  "objective": "Use AI-assisted discovery to turn unstructured customer feedback into prioritized opportunities, then prototype a rule-based 90-day home care planner as a testable product hypothesis.",
+  "role": "Independent portfolio case study by Aditya Kumar. Based on the two public repositories and live demos: discovery dashboard and home care planner MVP.",
+  "status": "Live demo / portfolio prototype. No verified production business metrics are published in the source repositories.",
+  "stages": [
+    {
+      "id": "feedback",
+      "label": "Customer Feedback",
+      "status": "implemented",
+      "detail": "Public feedback sources configured in the discovery repo: YouTube, Reddit, Google Play Store, Apple App Store via Apify collectors, plus internal docs bundle. Pipeline reads config and produces an OST snapshot."
+    },
+    {
+      "id": "analysis",
+      "label": "AI-Assisted Analysis",
+      "status": "implemented",
+      "detail": "Gemini-based extraction/structuring is implemented in the discovery pipeline (scripts/llm/geminiExtractor.mjs) to turn raw feedback into structured signals for the OST."
+    },
+    {
+      "id": "opportunity",
+      "label": "Opportunity Identification",
+      "status": "implemented",
+      "detail": "The dashboard organizes signals into an Opportunity Solution Tree (OST) view with evidence, channels, and journey context, plus Discovery Q&A."
+    },
+    {
+      "id": "prioritization",
+      "label": "Opportunity Prioritization",
+      "status": "implemented",
+      "detail": "A priority matrix and impact scenario model are present in the dashboard to support prioritization and scenario-based impact estimation."
+    },
+    {
+      "id": "hypothesis",
+      "label": "Product Hypothesis",
+      "status": "implemented",
+      "detail": "Hypothesis (stated in this case study): a personalized 90-day home care plan can help customers decide what to book next after a service. This is a product hypothesis, not a verified causal outcome."
+    },
+    {
+      "id": "mvp",
+      "label": "MVP Development",
+      "status": "implemented",
+      "detail": "A live rule-based Home Care Planner MVP collects home/service context and generates a 90-day plan with recommendations and feedback capture."
+    },
+    {
+      "id": "feedback2",
+      "label": "User Feedback",
+      "status": "implemented",
+      "detail": "Planner includes optional feedback fields (book again / use planner / comments) and submits records to a configured Google Apps Script endpoint (Google Sheets integration) when configured."
+    },
+    {
+      "id": "validation",
+      "label": "Product Validation",
+      "status": "proposed",
+      "detail": "No published A/B test or measured rollout results in the repos. A validation experiment is proposed in this case study (see Impact & Validation)."
+    },
+    {
+      "id": "impact",
+      "label": "Business Impact Measurement",
+      "status": "proposed",
+      "detail": "The dashboard includes an impact scenario model for illustrative estimation. Real business impact requires instrumented metrics and experiment results (not available in repos)."
+    }
+  ]
+}

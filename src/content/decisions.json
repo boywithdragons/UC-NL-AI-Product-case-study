@@ -1,0 +1,39 @@
+{
+  "problemEvidence": [
+    "Discovery repo implements collectors for Reddit, YouTube, Google Play, Apple App Store (Apify) and includes an internal docs bundle.",
+    "Gemini extraction script exists for structuring feedback; dashboard reads an OST snapshot and supports Discovery Q&A.",
+    "Planner MVP is a standalone static app (HTML/CSS/JS) with rule-based plan generation and Apps Script/Sheets submission."
+  ],
+  "whyPlanner": [
+    "It addresses the 'what next after my last service?' moment with a concrete, low-friction user action (get a 90-day plan).",
+    "Rules make the MVP explainable, fast, and cheap to run while the discovery evidence and measurement plan mature.",
+    "The planner captures intent/feedback signals that can later validate the hypothesis."
+  ],
+  "tradeoffs": [
+    {
+      "decision": "Use Gemini for unstructured feedback structuring",
+      "gain": "Handles messy multi-source text and extracts themes/signals at scale.",
+      "cost": "Model variability, cost/latency, and need for evaluation/grounding."
+    },
+    {
+      "decision": "Use rule-based planner for MVP",
+      "gain": "Deterministic, explainable, easy to debug, no inference cost per user.",
+      "cost": "Less personalized than a learned model; rules need maintenance."
+    },
+    {
+      "decision": "Keep projects as independent deployments",
+      "gain": "Preserves working demos, history, and integrations; reduces regression risk.",
+      "cost": "Cross-app state/instrumentation is limited by separate origins/deployments."
+    },
+    {
+      "decision": "Embed live apps via iframe in case-study site",
+      "gain": "Shows real working product, not screenshots; fastest reliable integration.",
+      "cost": "Depends on GitHub Pages availability and browser embedding policies; limited deep cross-frame instrumentation."
+    }
+  ],
+  "alternatives": [
+    "Manual tagging of feedback only (slower, harder to scale) — not chosen as primary because AI extraction is already implemented.",
+    "Fully AI-generated planner recommendations (more flexible) — deferred until evidence, evaluation, and safety/consistency needs are defined.",
+    "Merging both repos into one app (single deploy) — rejected to preserve existing live URLs and avoid breaking integrations."
+  ]
+}

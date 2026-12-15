@@ -1,0 +1,18 @@
+{
+  "hypothesis": "If eligible Urban Company customers receive a personalized 90-day home care plan after a service, then the 90-day repeat booking rate will increase compared to customers who do not receive a plan.",
+  "primaryMetric": "90-Day Repeat Booking Rate",
+  "secondary": [
+    "Planner completion rate",
+    "Recommendation click/accept rate",
+    "Cross-category adoption",
+    "Time to next booking"
+  ],
+  "guardrails": [
+    "Complaint rate",
+    "Refund/cancellation rate",
+    "Unsubscribe/opt-out rate",
+    "Support contacts per booking"
+  ],
+  "design": "Proposed A/B test: control = no planner prompt; treatment = planner prompt after service completion. Randomized by customer. Duration/sample size/MDE to be determined from baseline traffic (not available in repos).",
+  "status": "Proposed (not run; no verified results)"
+}
