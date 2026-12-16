@@ -185,6 +185,7 @@ table { border-collapse: collapse; width: 100%; }
   padding: 8px 12px; font-size: 12px; font-weight: 500; color: var(--muted);
   border-radius: 8px; transition: all var(--transition); text-decoration: none;
 }
+.nav-link-btn { font: inherit; background: none; border: none; cursor: pointer; text-align: left; }
 .nav-link:hover { color: var(--ink); background: rgba(109,63,198,0.06); text-decoration: none; }
 .nav-link.active { color: var(--accent); background: rgba(109,63,198,0.08); font-weight: 600; }
 .nav-actions { display: flex; align-items: center; gap: 8px; }

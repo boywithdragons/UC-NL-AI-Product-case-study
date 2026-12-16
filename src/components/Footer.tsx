@@ -1,4 +1,3 @@
-
 import { config } from '../lib/config'
 import { Globe, ArrowUpRight } from 'lucide-react'
 import { GitHubIcon, LinkedInIcon } from './Icons'
@@ -12,12 +11,11 @@ export function Footer() {
             <span className="brand-mark">AK</span>
             <div>
               <p className="footer-name">Aditya Kumar</p>
-              <p className="footer-role">AI Product Manager &amp; GenAI Builder</p>
+              <p className="footer-role">AI Product Manager & GenAI Builder</p>
             </div>
           </div>
           <p className="footer-note">
-            Independent portfolio case study. Not affiliated with or endorsed by Urban Company.
-            Built to demonstrate AI product thinking, discovery, prototyping, and measurement.
+            Independent portfolio case study. Not affiliated with or endorsed by Urban Company. No internal Urban Company data was used.
           </p>
           <p className="footer-copy">© {new Date().getFullYear()} Aditya Kumar · Built with React + TypeScript · Hosted on GitHub Pages</p>
         </div>

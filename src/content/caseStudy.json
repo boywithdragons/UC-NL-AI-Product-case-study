@@ -1,44 +1,44 @@
 {
   "hero": {
     "problemOneLiner": "Urban Company home-care customers leave with recurring issues and no clear next step after a service.",
-    "outcomeOneLiner": "A discovery-to-MVP case study that turns public VoC into prioritized opportunities and a testable 90-day Home Care Planner.",
+    "outcomeOneLiner": "A discovery-to-validation case study that turns multi-source public VoC into prioritized opportunities and a testable 90-day Home Care Planner concept.",
     "role": "Independent AI PM case study (Aditya Kumar)",
     "timeline": "Portfolio prototype (2026). Built as two public demos + this case-study wrapper."
   },
   "context": {
-    "businessModel": "Urban Company is a consumer marketplace that connects customers with trained professionals for home services (e.g., cleaning, repair, pest control, beauty). Revenue is typically transaction-based per completed service; repeat bookings and trust drive marketplace health.",
+    "businessModel": "Urban Company is a consumer marketplace that connects customers with trained professionals for home services (e.g., cleaning, repair, pest control, beauty). Revenue is typically transaction-based per completed service; repeat bookings and trust influence marketplace health.",
     "whereProblemSits": "The problem sits in the post-service / repeat-booking moment: after a job is completed, customers may still have unresolved needs but lack guidance on what to book next, while product teams receive feedback scattered across public channels.",
     "note": "Business-model summary is general/public context; no internal Urban Company data used."
   },
   "discovery": {
     "method": [
-      "Configured multi-source public VoC collectors in the discovery repo (YouTube, Reddit, Google Play, Apple App Store) via Apify actors.",
-      "Used Gemini-based extraction script to structure unstructured feedback into themes/signals.",
-      "Organized signals into an Opportunity Solution Tree (OST) with priority matrix, impact scenario model, and Discovery Q&A in a live dashboard.",
-      "Built a rule-based planner MVP to test a solution hypothesis and capture feedback/intent."
+      "Configured multi-source public VoC collection in the discovery repository (public reviews/comments/videos across configured platforms) using automated scripts where available.",
+      "Used Gemini-assisted structuring to extract themes/signals from unstructured feedback (outputs reviewed as part of the workflow described in the repo).",
+      "Organized signals into an Opportunity Solution Tree (OST) with a priority view, an impact scenario model, and Discovery Q&A in a live dashboard prototype.",
+      "Built a rule-based planner prototype to test a solution hypothesis and capture optional feedback/intent signals."
     ],
-    "sample": "Sample size not published in the source repos/snapshot metadata visible in this case study. Evidence sources are configured (public reviews/comments/videos), but counts/date range require verification from pipeline runs/sheet. [insert source]",
+    "sample": "Evidence not yet available; required before this claim can be validated. Public-source coverage and volumes depend on configured collectors and run dates; counts and date ranges are not published in this repository snapshot.",
     "keyInsights": [
-      "Feedback is fragmented across channels, making pattern detection and prioritization slow (problem framing based on repo purpose).",
-      "The 'what should I do next after this service?' moment is a concrete, testable product opportunity for home care.",
-      "AI is useful for structuring messy text; deterministic rules are safer for an MVP recommendation flow."
+      "Feedback is fragmented across channels, which can slow pattern detection and prioritization (based on the stated problem in the repository).",
+      "The post-service “what to do next” moment is a concrete, testable opportunity for home care planning.",
+      "Gemini-assisted structuring can help with unstructured text; deterministic rules are safer for an MVP planning flow."
     ],
     "personas": [
       {
-        "name": "Priya (proxy persona)",
+        "name": "Reactive home-maintenance segment (illustrative)",
         "type": "Assumption",
-        "description": "Urban apartment resident who books home services reactively when something breaks/gets dirty; wants a trustworthy next-step plan without researching categories."
+        "description": "Customers who book services when issues arise and want clear next steps without extensive research. This is a behavioural segment assumption, not a validated persona from interviews."
       },
       {
-        "name": "Rahul (proxy persona)",
+        "name": "Time-constrained planner segment (illustrative)",
         "type": "Assumption",
-        "description": "Busy working professional; values convenience and reminders; likely to repeat-book if the next action is clear and low effort."
+        "description": "Customers who value convenience and reminders; they may repeat-book when the next action is clear and low effort. Assumption, not validated by interviews in this repo."
       }
     ],
-    "evidenceGap": "No interview transcripts, direct quotes, or quantified sample-size report are included in the public repos. Replace proxy personas/insights with verified research artifacts when available."
+    "evidenceGap": "No interview transcripts, quotes, verified sample sizes, or date ranges are included in the public repositories reviewed. Replace these assumptions with documented research when available."
   },
   "problemFraming": {
-    "problemStatement": "For Urban Company home-care customers who have just completed a service, scattered feedback signals and lack of a clear next-step plan make it hard to address recurring issues and decide what to book next, which may reduce repeat bookings. (Assumption: repeat-booking impact; not measured.)",
+    "problemStatement": "For Urban Company home-care customers who have just completed a service, fragmented public feedback signals and the absence of a clear next-step plan can make it harder to address recurring needs and decide what to book next. Any impact on repeat bookings is an assumption pending measurement.",
     "targetUser": "Urban Company home-care customer (post-service) who is unsure what maintenance/service to schedule next.",
     "jtbd": [
       "When I finish a home service, I want to know what to take care of next, so I can keep my home in good condition without extra research.",
@@ -92,16 +92,15 @@
     "note": "Scores are illustrative assumptions (1-10 scales) to show prioritization logic. Replace with real reach/impact/confidence/effort evidence."
   },
   "solution": {
-    "summary": "Two-part solution: (1) Discovery Dashboard uses Gemini to structure public VoC into an OST/priorities; (2) a rule-based 90-day Home Care Planner MVP generates a personalized plan and captures feedback/intent.",
-    "aiRole": "AI (Gemini) is used in the discovery pipeline for unstructured feedback structuring and in-dashboard Q&A assistance. The planner itself is rule-based (no LLM) for explainability and safety.",
-    "humanFallback": "Human PM review for prioritization decisions; manual review of extracted themes; users can ignore recommendations and book manually; no automated booking.",
+    "summary": "Two-part prototype: (1) a Discovery Dashboard that uses Gemini-assisted structuring of multi-source public VoC into an OST and prioritization views; (2) a rule-based 90-day Home Care Planner prototype that generates a plan from user inputs and can capture optional feedback when integrations are configured.",
+    "aiRole": "Gemini-assisted structuring is used in the discovery workflow to organise unstructured public feedback into themes/signals and to support dashboard Q&A where configured. The planner prototype uses deterministic rules (no per-user LLM inference) for explainability and predictable behaviour.",
+    "humanFallback": "Human review is expected for prioritisation decisions and for checking extracted themes. Users may ignore recommendations and book independently; the prototype does not perform automated booking.",
     "flow": [
-      "User completes a service (context)",
-      "User opens planner and enters home/service details",
-      "Rule engine generates a 90-day plan",
-      "User reviews plan / gives feedback",
-      "Feedback stored via Apps Script/Sheets (if configured)",
-      "Team validates via experiment metrics"
+      "Customer completes a service (context).",
+      "Customer opens the planner prototype and enters home/service details.",
+      "A deterministic rule engine generates a 90-day plan.",
+      "Customer reviews the plan and may submit optional feedback if integrations are configured.",
+      "Team validates outcomes through defined experiment metrics (proposed)."
     ]
   },
   "metrics": {
@@ -109,7 +108,7 @@
       "name": "90-Day Repeat Booking Rate",
       "definition": "% of eligible customers who make another booking within 90 days of a completed service.",
       "formula": "(Customers with >=1 repeat booking within 90 days / Eligible customers) * 100",
-      "target": "TBD baseline + X pp uplift (Projection/Assumption)",
+      "target": "Baseline and target uplift to be defined after measurement (assumption/projection, not observed).",
       "type": "Lagging"
     },
     "leading": [
@@ -154,10 +153,10 @@
     {
       "phase": "Days 0-30 (Discover & Instrument)",
       "milestones": [
-        "Validate problem with real VoC sample and baseline metrics [insert source]",
-        "Instrument planner events (view, submit, plan generated, intent click)",
-        "Define baseline 90-day repeat rate and segment eligible users",
-        "Review AI extraction quality on sampled feedback"
+        "Validate the problem with documented research and a defined VoC sample (evidence not yet available).",
+        "Instrument planner events (view, submit, plan generated, intent) if pursued.",
+        "Define baseline 90-day repeat rate and eligible segments with data access.",
+        "Review extraction quality on a sampled, human-reviewed set."
       ],
       "owner": "PM + Data/Analytics + Eng",
       "risks": "No baseline data access; tracking gaps; small sample."
@@ -192,11 +191,11 @@
       "H2: Planner increases recommendation acceptance intent. (Projection)",
       "H3: No guardrail degradation (complaints/refunds/opt-outs)."
     ],
-    "results": "No live experiment results (prototype only). Expected directional outcome: modest uplift in repeat intent/bookings for exposed users. Clearly labeled as Projection, not observed data.",
+    "results": "No live experiment results (prototype only). Expected directional outcomes are hypotheses, not observed data.",
     "learnings": [
-      "Rule-based MVP reduces risk and speeds learning.",
-      "AI is most valuable where inputs are unstructured (VoC), not where explainability is required (plan).",
-      "Need instrumentation and baseline before claiming impact."
+      "A rule-based MVP can reduce risk and speed learning while measurement is established.",
+      "Gemini-assisted structuring is better suited to unstructured VoC than to producing final customer-facing plans in this MVP.",
+      "Baseline metrics, instrumentation, and validated research are required before making impact claims."
     ]
   },
   "tradeoffs": [
@@ -206,9 +205,9 @@
     "Did not build automated booking, reminders, or real-time personalization (deferred until validation)."
   ],
   "nextSteps": [
-    "Get real baseline/sample data and replace assumptions.",
-    "Instrument funnel and run the A/B test.",
-    "Add human-reviewed labeling set for Gemini extraction evaluation.",
-    "Integrate planner with booking/reminders after validation."
+    "Obtain documented research and baseline data; replace assumptions.",
+    "Instrument the funnel and run a proposed experiment if approved.",
+    "Add a human-reviewed evaluation set for Gemini-assisted extraction quality.",
+    "Integrate planning with booking/reminders only after validation."
   ]
 }

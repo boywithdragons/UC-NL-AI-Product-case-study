@@ -8,9 +8,9 @@ import architecture from '../content/architecture.json'
 
 type Mode = 'quick' | 'pm' | 'tech'
 const modes: {id: Mode; label: string; hint: string}[] = [
-  {id:'quick', label:'Quick Overview', hint:'For recruiters (30-60 sec)'},
-  {id:'pm', label:'Product Deep Dive', hint:'For PM / hiring managers'},
-  {id:'tech', label:'Technical Deep Dive', hint:'For AI / engineering interviewers'},
+  {id:'quick', label:'Recruiter Overview', hint:'Executive summary, problem, solution, metrics, evidence status, CTAs'},
+  {id:'pm', label:'Product Deep Dive', hint:'Discovery, framing, prioritization, solution, metrics, experiment, roadmap, trade-offs'},
+  {id:'tech', label:'Technical Deep Dive', hint:'Data flow, Gemini role/limits, rule engine, storage, architecture, evaluation, reliability/privacy'},
 ]
 
 export function CaseStudyPage() {
@@ -78,10 +78,10 @@ export function CaseStudyPage() {
           <div className="card hero-card">
             <h3>At a glance (What / Why / How / So what)</h3>
             <div className="signal-list">
-              <div className="signal-item"><div className="signal-icon"><Search size={16}/></div><div><h4>What</h4><p>Public VoC signals structured into an OST and a rule-based 90-day Home Care Planner MVP.</p></div></div>
-              <div className="signal-item"><div className="signal-icon"><Target size={16}/></div><div><h4>Why</h4><p>Post-service users lack a clear next step; feedback is scattered, slowing prioritization.</p></div></div>
-              <div className="signal-item"><div className="signal-icon"><Lightbulb size={16}/></div><div><h4>How</h4><p>Gemini for unstructured synthesis (discovery) + deterministic rules for MVP planning (explainable).</p></div></div>
-              <div className="signal-item"><div className="signal-icon"><BarChart3 size={16}/></div><div><h4>So what</h4><p>A testable hypothesis with defined metrics and a 90-day validation plan (no fabricated results).</p></div></div>
+              <div className="signal-item"><div className="signal-icon"><Search size={16}/></div><div><h4>What</h4><p>Multi-source public VoC structured into an OST (prototype) and a rule-based 90-day Home Care Planner prototype.</p></div></div>
+              <div className="signal-item"><div className="signal-icon"><Target size={16}/></div><div><h4>Why</h4><p>Post-service customers lack a clear next step; public feedback is fragmented, slowing prioritization.</p></div></div>
+              <div className="signal-item"><div className="signal-icon"><Lightbulb size={16}/></div><div><h4>How</h4><p>Gemini-assisted structuring for unstructured discovery signals + deterministic rules for the planner prototype (explainable).</p></div></div>
+              <div className="signal-item"><div className="signal-icon"><BarChart3 size={16}/></div><div><h4>So what</h4><p>A testable hypothesis with defined metrics and a proposed validation plan (no observed business results).</p></div></div>
             </div>
             <div className="divider"></div>
             <p className="small muted"><strong style={{color:'var(--ink)'}}>Disclosure:</strong> Independent portfolio case study using Urban Company as a product context. Not affiliated with or endorsed by Urban Company. No internal UC data.</p>
@@ -127,7 +127,7 @@ export function CaseStudyPage() {
             <div className="card card-pad">
               <p className="eyebrow">Evidence status (honest)</p>
               <div className="callout callout-warn" style={{marginBottom:12}}><strong>No fabricated metrics.</strong> Numbers in calculator/targets are assumptions/projections. Research sample counts and UC internal data are unavailable in public repos.</div>
-              <p className="small muted"><strong style={{color:'var(--ink)'}}>What is real:</strong> two live working demos, real code, real integrations/configs shown in repos.</p>
+              <p className="small muted"><strong style={{color:'var(--ink)'}}>What is real:</strong> Two deployed prototypes with public code. Integrations that require credentials or configuration are labelled accordingly..</p>
               <p className="small muted" style={{marginTop:8}}><strong style={{color:'var(--ink)'}}>What needs evidence:</strong> baseline repeat rate, sample size, user interviews, experiment results.</p>
             </div>
           </div>
@@ -234,7 +234,7 @@ export function CaseStudyPage() {
             <div className="card card-pad">
               <h3 style={{fontSize:18,fontWeight:800,marginBottom:12}}>AI role (and limits)</h3>
               <p className="small muted" style={{lineHeight:1.8, marginBottom:12}}>{caseStudy.solution.aiRole}</p>
-              <div className="callout" style={{marginBottom:10}}><p style={{fontWeight:700,color:'var(--ink)',marginBottom:4}}>Why AI here</p><p className="small muted">VoC is unstructured, high-volume, and multi-source — good fit for LLM-assisted extraction/synthesis.</p></div>
+              <div className="callout" style={{marginBottom:10}}><p style={{fontWeight:700,color:'var(--ink)',marginBottom:4}}>Why AI here</p><p className="small muted">VoC is unstructured, multi-source unstructured — good fit for LLM-assisted extraction/synthesis.</p></div>
               <div className="callout callout-warn"><p style={{fontWeight:700,color:'var(--ink)',marginBottom:4}}>Why NOT AI in planner MVP</p><p className="small muted">Recommendations need explainability, predictable behavior, low latency/cost, and safe fallbacks before using LLM generation.</p></div>
               {show(['tech','pm']) && (
                 <div style={{marginTop:12}} className="small muted">
@@ -286,7 +286,7 @@ export function CaseStudyPage() {
                 <div className="field"><label>Average order value (₹)</label><input className="input" type="number" value={calc.aov} onChange={e=>num('aov')(e.target.value)} /></div>
                 <div className="field"><label>Contribution margin (%)</label><input className="input" type="number" value={calc.margin} onChange={e=>num('margin')(e.target.value)} /></div>
                 <div className="field"><label>Implementation cost (₹)</label><input className="input" type="number" value={calc.cost} onChange={e=>num('cost')(e.target.value)} /></div>
-                <div className="field"><label>AI/inference cost (₹, if any)</label><input className="input" type="number" value={calc.aiCost} onChange={e=>num('aiCost')(e.target.value)} /><p className="field-hint">Planner MVP is rule-based (no per-user LLM cost).</p></div>
+                <div className="field"><label>Discovery AI and infrastructure cost (₹, if any)</label><input className="input" type="number" value={calc.aiCost} onChange={e=>num('aiCost')(e.target.value)} /><p className="field-hint">Planner prototype uses deterministic rules (no per-user LLM inference). Discovery pipeline work may incur API/infrastructure costs.</p></div>
               </div>
               <div>
                 <div className="card" style={{padding:20, background:'#fff'}}>
@@ -338,9 +338,9 @@ export function CaseStudyPage() {
               <p className="small muted" style={{lineHeight:1.8}}>Ship if primary metric (90-day repeat rate) improves with statistical confidence and no guardrail regressions. Iterate if inconclusive. Roll back if guardrails degrade.</p>
             </div>
             <div className="card card-pad">
-              <h3 style={{fontSize:18,fontWeight:800,marginBottom:10}}>Results / expected results</h3>
+              <h3 style={{fontSize:18,fontWeight:800,marginBottom:10}}>Expected outcomes</h3>
               <div className="callout callout-warn" style={{marginBottom:12}}><strong>Projection only:</strong> {caseStudy.validation.results}</div>
-              <p style={{fontWeight:700,fontSize:14,color:'var(--ink)', marginBottom:8}}>Learnings</p>
+              <p style={{fontWeight:700,fontSize:14,color:'var(--ink)', marginBottom:8}}>Design rationale and hypotheses</p>
               <ul className="list-check">{caseStudy.validation.learnings.map((l,i)=>(<li key={i}><Lightbulb size={15} className="ic"/><span>{l}</span></li>))}</ul>
               <div style={{marginTop:12}}><span className="tag tag-warn">No live experiment run</span></div>
             </div>
@@ -360,13 +360,13 @@ export function CaseStudyPage() {
               <h3 style={{fontSize:18,fontWeight:800,marginBottom:12}}>Next steps</h3>
               <ul className="list-check">{caseStudy.nextSteps.map((t,i)=>(<li key={i}><ArrowRight size={15} className="ic"/><span>{t}</span></li>))}</ul>
               <div className="divider"></div>
-              <h3 style={{fontSize:16,fontWeight:800,marginBottom:8}}>Open questions for author / verification</h3>
+              <h3 style={{fontSize:16,fontWeight:800,marginBottom:8}}>Evidence gaps and next validation steps</h3>
               <ul className="list-check">
-                <li><AlertTriangle size={15} className="ic"/><span>What is the real VoC sample size/date range from the pipeline/sheet? [insert source]</span></li>
-                <li><AlertTriangle size={15} className="ic"/><span>Any real user interviews or usability tests? Add transcripts/quotes/count.</span></li>
-                <li><AlertTriangle size={15} className="ic"/><span>What is baseline 90-day repeat rate? (needed for experiment sizing)</span></li>
-                <li><AlertTriangle size={15} className="ic"/><span>Is the planner Apps Script endpoint active and storing responses? [insert evidence]</span></li>
-                <li><AlertTriangle size={15} className="ic"/><span>Which Gemini model/version and prompt was used in extraction runs? [insert source]</span></li>
+                <li><AlertTriangle size={15} className="ic"/><span>What is the documented VoC sample size, date range, and channel breakdown? Evidence not yet available; required before this claim can be validated.</span></li>
+                <li><AlertTriangle size={15} className="ic"/><span>Any documented user interviews or usability tests (counts, method, findings)? Evidence not yet available; required before this claim can be validated.</span></li>
+                <li><AlertTriangle size={15} className="ic"/><span>What is baseline 90-day repeat rate and eligible-customer definition? Evidence not yet available; required before experiment sizing can be validated.</span></li>
+                <li><AlertTriangle size={15} className="ic"/><span>Is the planner Apps Script endpoint active and storing responses? Evidence not yet available; required before this claim can be validated.</span></li>
+                <li><AlertTriangle size={15} className="ic"/><span>Which Gemini model/version, prompt, and schema were used in extraction runs, and on how many records? Evidence not yet available; required before this claim can be validated.</span></li>
               </ul>
             </div>
           </div>
@@ -375,17 +375,23 @@ export function CaseStudyPage() {
 
       <section className="section section-anchor" id="architecture" style={{paddingTop:0}}>
         <div className="container">
-          <div className="section-header"><span className="eyebrow">System architecture</span><h2 className="section-title">How it <span className="grad">fits together</span></h2><p className="section-lead">Based on actual repos. Solid = implemented. Dashed = proposed/manual link. The dashboard and planner are independent deployments (no automatic runtime data link in source repos).</p></div>
-          <div className="flow-row" aria-label="System flow">
-            <span className="flow-pill">Public feedback sources</span><span className="flow-arrow">→</span>
-            <span className="flow-pill">Collectors / pipeline</span><span className="flow-arrow">→</span>
-            <span className="flow-pill">Gemini structuring</span><span className="flow-arrow">→</span>
-            <span className="flow-pill">OST snapshot / Sheets</span><span className="flow-arrow">→</span>
-            <span className="flow-pill">Discovery Dashboard</span><span className="flow-arrow" style={{opacity:0.5}}>⇢</span>
-            <span className="flow-pill dashed">Product hypothesis</span><span className="flow-arrow">→</span>
-            <span className="flow-pill">Rule-based Planner MVP</span><span className="flow-arrow">→</span>
-            <span className="flow-pill">Apps Script / Sheets</span>
+          <div className="section-header"><span className="eyebrow">System architecture</span><h2 className="section-title">How it <span className="grad">fits together</span></h2><p className="section-lead">Based on repository artifacts. Solid connectors indicate implemented links described in repos; dashed connectors indicate proposed or manual links. The Discovery Dashboard and Planner are independent deployments with no automatic runtime data link unless explicitly built later.</p></div>
+                    <div className="flow-row" aria-label="Implemented discovery pipeline">
+            <span className="flow-pill">Public sources</span><span className="flow-arrow">→</span>
+            <span className="flow-pill">Collectors</span><span className="flow-arrow">→</span>
+            <span className="flow-pill">Gemini-assisted structuring</span><span className="flow-arrow">→</span>
+            <span className="flow-pill">Reviewed snapshot / Sheets</span><span className="flow-arrow">→</span>
+            <span className="flow-pill">Discovery Dashboard</span>
           </div>
+          <p className="small" style={{fontWeight:700,color:'var(--ink)',margin:'14px 0 8px'}}>Proposed product validation flow (not an automatic runtime link)</p>
+          <div className="flow-row" aria-label="Proposed product validation flow">
+            <span className="flow-pill dashed">Eligible post-service customer</span><span className="flow-arrow">→</span>
+            <span className="flow-pill dashed">Planner exposure</span><span className="flow-arrow">→</span>
+            <span className="flow-pill dashed">Deterministic rule engine</span><span className="flow-arrow">→</span>
+            <span className="flow-pill dashed">Recommendation / intent events</span><span className="flow-arrow">→</span>
+            <span className="flow-pill dashed">Experiment analysis</span>
+          </div>
+          <p className="small muted" style={{marginTop:10}}>Legend: solid = implemented as described in repos; dashed = proposed or manual. No automatic runtime connection between Dashboard and Planner unless built separately.</p>
           <div className="arch-grid">
             {architecture.components.map(c => (
               <button key={c.id} className={`arch-node ${activeArch===c.id?'active':''}`} onClick={() => setActiveArch(c.id)}>

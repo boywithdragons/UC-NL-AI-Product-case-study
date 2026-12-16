@@ -9,7 +9,7 @@ An end-to-end AI Product Management case study connecting Voice-of-Customer disc
 > Independent portfolio case study by Aditya Kumar. Not affiliated with or endorsed by Urban Company.
 
 ## What this project demonstrates
-- **Customer discovery:** Multi-source VoC signals (YouTube, Reddit, Google Play, Apple App Store, internal docs) organized into an Opportunity Solution Tree.
+- **Customer discovery:** Multi-source VoC signals (YouTube, Reddit, Google Play, Apple App Store, configured/internal documents where available) organized into an Opportunity Solution Tree.
 - **AI-assisted synthesis:** Gemini used in the discovery pipeline to structure unstructured feedback into product signals.
 - **Product judgment:** Clear split between AI (unstructured synthesis) and rule-based MVP (explainable planning).
 - **MVP prototyping:** A live 90-day Home Care Planner that generates a plan from user inputs.

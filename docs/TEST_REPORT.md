@@ -8,7 +8,7 @@
 - Navigation routes (`/`, `/discovery`, `/planner`) work in HashRouter: PASS (build/route structure).
 - Discovery embed points to live original URL: PASS (configured).
 - Planner embed points to live original URL: PASS (configured).
-- Error popup opens (Simulate error / Report issue): PASS.
+- Error popup opens (Simulate error / feedback/reporting flow (if present)): PASS.
 - Telegram send: NOT VERIFIED (requires backend secrets/endpoint). UI shows honest "not configured" state.
 
 ## Not run / environment-limited

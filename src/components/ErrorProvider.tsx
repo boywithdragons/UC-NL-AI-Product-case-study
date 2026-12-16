@@ -136,7 +136,7 @@ export function ErrorProvider({ children }: { children: ReactNode }) {
               <div style={{display:'flex', gap:14, alignItems:'flex-start'}}>
                 <div className="modal-icon"><AlertTriangle size={22} /></div>
                 <div>
-                  <h2 className="modal-title">Something went wrong</h2>
+                  <h2 className="modal-title">Unable to load this content</h2>
                   <p className="modal-sub">We encountered an issue while loading the <strong style={{color:'var(--ink)'}}>{err.appName}</strong>.</p>
                 </div>
               </div>
